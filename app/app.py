@@ -16,7 +16,7 @@ APP_ENV = os.getenv("APP_ENV", "dev")
 def index():
     """Return a greeting plus details that show which pod and version answered."""
     return jsonify(
-        message=f"Hello from {APP_NAME}",
+        message=f"Hello from {APP_NAME} - v2 deployed by GitOps",
         version=APP_VERSION,
         environment=APP_ENV,
         pod=socket.gethostname(),

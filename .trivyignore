@@ -1,0 +1,5 @@
+# CVE-2025-47273 (setuptools 70.3.0) - false positive, reviewed 2026-12-09.
+# setuptools is NOT installed in the image (verified with "pip list");
+# Trivy reports it from the python base image's embedded SBOM metadata (no file path).
+# Re-check when the python:3.13-slim base image is updated.
+CVE-2025-47273

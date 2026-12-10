@@ -21,6 +21,16 @@ pipeline {
         string(name: 'VALUES_FILE', defaultValue: 'charts/sample-app/values.yaml', description: 'Helm values file that holds image.tag')
     }
 
+    // Copy the parameters into the environment so every sh step sees them, even on the first run
+    environment {
+        AWS_REGION     = "${params.AWS_REGION}"
+        ECR_REPO       = "${params.ECR_REPO}"
+        TRIVY_SEVERITY = "${params.TRIVY_SEVERITY}"
+        GITOPS_REPO    = "${params.GITOPS_REPO}"
+        GITOPS_BRANCH  = "${params.GITOPS_BRANCH}"
+        VALUES_FILE    = "${params.VALUES_FILE}"
+    }
+
     stages {
         stage('Checkout') {
             steps {
